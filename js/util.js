@@ -8,13 +8,11 @@ export function getYoutubeIdFromUrl(url) {
 }
 
 export function embed(video) {
-    if (video.includes('rutube.ru')) {
-        const id = getYoutubeIdFromUrl(video);
-        if (id) {
-            return `https://rutube.ru{id}`;
-        }
+    const id = getYoutubeIdFromUrl(video);
+    if (video.includes('rutube.ru') && id) {
+        return ['https://rutube.ru', 'play', 'embed', id].join('/');
     }
-    return `https://youtube.com{getYoutubeIdFromUrl(video)}`;
+    return ['https://www.youtube.com', 'embed', id].join('/');
 }
 
 export function localize(num) {
@@ -23,9 +21,9 @@ export function localize(num) {
 
 export function getThumbnailFromId(id) {
     if (id && id.length > 15) {
-        return `https://rutube.ru{id}/thumbnail/?redirect=1`;
+        return ['https://rutube.ru', 'api', 'video', id, 'thumbnail', '?redirect=1'].join('/');
     }
-    return `https://youtube.com{id}/mqdefault.jpg`;
+    return ['https://youtube.com', 'vi', id, 'mqdefault.jpg'].join('/');
 }
 
 export function shuffle(array) {
